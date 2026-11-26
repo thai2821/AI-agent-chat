@@ -1,0 +1,22 @@
+{
+  "name": "fanpage-ai-agent",
+  "version": "1.0.0",
+  "description": "AI agent chatbot cho Fanpage Facebook (Messenger) dùng Claude API",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test-chat": "node src/test-chat.js",
+    "lay-token": "node src/lay-token-dai-han.js",
+    "cai-webhook": "node src/cai-webhook.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3"
+  }
+}

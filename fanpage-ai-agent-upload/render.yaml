@@ -1,0 +1,42 @@
+# Cấu hình Render (Blueprint). Render đọc file này để tự tạo dịch vụ.
+# Các biến có "sync: false" là bí mật: Render sẽ hỏi bạn điền khi tạo, KHÔNG ghi giá trị vào file này.
+services:
+  - type: web
+    name: tam-an-bot
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: CLAUDE_MODEL
+        value: claude-haiku-5-5
+      - key: CLAUDE_EFFORT
+        value: low
+      - key: GRAPH_VERSION
+        value: v23.0
+      - key: HUMAN_PAUSE_MINUTES
+        value: "60"
+      - key: SHOP_NAME
+        value: Tâm An Home & Care
+      - key: CONTACT_INFO
+        value: 363/43 Bình Lợi, Bình Thạnh, TP.HCM – Hotline 0979 580 445
+      - key: FB_APP_ID
+        value: "1118810641154756"
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: PAGE_ACCESS_TOKEN
+        sync: false
+      - key: APP_SECRET
+        sync: false
+      - key: VERIFY_TOKEN
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: LEADS_WEBHOOK_URL
+        sync: false
